@@ -43,17 +43,11 @@ export class VerificateAccountComponent implements OnInit{
   }
 
   async submit(){
-    let verified = await this.authService.verify()
-      if(verified){
         if(this.email!=this.form.value.email){
           this.updateEmail()
         }else{
           this.verifyCode()
         }
-      }else{
-        this.deleteToasts()
-        this.toasts.push(this.authService.showToast("Captcha invalido","danger"))
-      }
   
 
   }

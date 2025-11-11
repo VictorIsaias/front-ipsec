@@ -89,13 +89,7 @@ export class ExtraStepsComponent implements OnInit {
   }
 
   async submit(){
-    let verified = await this.authService.verify()
-      if(verified){
         this.update()
-      }else{
-        this.deleteToasts()
-        this.toasts.push(this.authService.showToast("Captcha invalido","danger"))
-      }
   }
   deleteToasts(){
     this.toasts.forEach(element => {

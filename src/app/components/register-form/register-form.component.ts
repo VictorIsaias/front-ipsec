@@ -49,13 +49,7 @@ export class RegisterFormComponent{
   }
 
   async submit(){
-    let verified = await this.authService.verify()
-      if(verified){
-        this.register()
-      }else{
-        this.deleteToasts()
-        this.toasts.push(this.authService.showToast("Captcha invalido","danger"))
-      }
+    this.register()
   }
   deleteToasts(){
     this.toasts.forEach(element => {
@@ -68,7 +62,7 @@ export class RegisterFormComponent{
   redirect(){
     this.router.navigate(['auth/login']);
   }
-
+ 
   
   redirectVerify(){
     this.router.navigate(['auth/verify-account']);
@@ -80,8 +74,7 @@ export class RegisterFormComponent{
     }
     this.auth.post(this.form.getRawValue(),"user").subscribe(response => {
       if(response.type!="Error"){
-        this.cookieService.set('email',this.form.value.email)
-        this.redirectVerify()
+        this.redirect()
       }
     },
     error =>{

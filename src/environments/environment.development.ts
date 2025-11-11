@@ -1,5 +1,4 @@
 export const environment = {
     production: false,
-    apiUrl: 'http://192.168.253.41:3333',
-    captchaKey: "6LeLLeUpAAAAAB44r4cpqPMd5bJ7cENYS4uzTZjn"
+    apiUrl: 'http://localhost:3333' //cambiar localhost por la ip de tu servidor de API
   };

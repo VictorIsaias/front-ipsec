@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { ApiService } from 'src/app/services/api.service';
-import { ReCaptchaV3Service } from 'ng-recaptcha';
 import { AuthService } from 'src/app/services/auth.service';
 import { NbToastRef } from '@nebular/theme';
 
@@ -31,24 +30,18 @@ export class LoginFormComponent{
   }
 
   async submit(){
-    let verified = await this.authService.verify()
-      if(verified){
-        this.login()
-      }else{
-        this.deleteToasts()
-        this.toasts.push(this.authService.showToast("Captcha invalido","danger"))
-      }
+      this.login()
   }
   redirect(){
     this.router.navigate(['/auth/signup']);
   }
   
   redirectDashboard(){
-    this.router.navigate(['/meet/games']);
+    this.router.navigate(['/success']);
   }
   
   redirectExtra(){
-    this.router.navigate(['/auth/extra-steps']);
+    this.router.navigate(['/success']);
   }
   
   redirectVerify(){
